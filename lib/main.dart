@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import 'Screens/home_screen.dart';
 import 'Screens/science_screen.dart';
@@ -81,7 +80,7 @@ class _MyAppState extends State<MyApp> {
               label: 'Trending',
             ),
             BottomNavigationBarItem(
-              icon: Icon(MdiIcons.flaskOutline),
+              icon: Icon(Icons.science_outlined),
               label: 'Science',
             ),
             const BottomNavigationBarItem(
