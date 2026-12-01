@@ -1,91 +1,82 @@
-import 'package:BreakingNews/Screens/science_screen.dart';
-import 'package:BreakingNews/Screens/trending_screen.dart';
-import 'package:BreakingNews/Screens/world_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:BreakingNews/Screens/home_screen.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
-import 'package:flutter_snake_navigationbar/flutter_snake_navigationbar.dart';
+
+import 'Screens/home_screen.dart';
+import 'Screens/science_screen.dart';
+import 'Screens/trending_screen.dart';
+import 'Screens/world_screen.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
   @override
-  _MyAppState createState() => _MyAppState();
+  State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
-  int selectedPage = 0;
-  PageController _pageController = PageController(initialPage: 0);
-  bool themeContent = false;
+  int _selectedPage = 0;
+  final PageController _pageController = PageController(initialPage: 0);
 
+  static const List<Widget> _pages = <Widget>[
+    HomeScreen(),
+    TrendingScreen(),
+    ScienceScreen(),
+    WorldScreen(),
+  ];
 
-  ShapeBorder bottomBarShape = const RoundedRectangleBorder(
-    borderRadius: BorderRadius.all(Radius.circular(25)),
-  );
-  SnakeBarBehaviour snakeBarStyle = SnakeBarBehaviour.floating;
-  EdgeInsets padding = const EdgeInsets.all(12);
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
-  SnakeShape snakeShape = SnakeShape.circle;
-
-  bool showSelectedLabels = true;
-  bool showUnselectedLabels = true;
-
-  Color selectedColor = Colors.black;
-  Gradient selectedGradient =
-      const LinearGradient(colors: [Colors.red, Colors.amber]);
-
-  Color unselectedColor = Colors.white;
-  Gradient unselectedGradient =
-      const LinearGradient(colors: [Colors.red, Colors.blueGrey]);
+  void _onTabTapped(int index) {
+    setState(() {
+      _selectedPage = index;
+    });
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.ease,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: themeContent
-          ? ThemeData.dark().copyWith(
-              accentColor: Colors.red,
-              primaryTextTheme: TextTheme(
-                  headline1: TextStyle(color: Colors.white),
-                  headline2: TextStyle(color: Colors.white)))
-          : ThemeData(
-              primaryColor: Colors.white,
-              accentColor: Colors.red[800],
-              primaryTextTheme: TextTheme(
-                  headline1: TextStyle(color: Colors.black),
-                  headline2: TextStyle(color: Colors.black87))),
+      theme: ThemeData(
+        useMaterial3: true,
+        primaryColor: Colors.white,
+        colorScheme: ColorScheme.light(
+          primary: Colors.red[800]!,
+          secondary: Colors.red[800]!,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black,
+          centerTitle: true,
+        ),
+      ),
       home: Scaffold(
-        
-        bottomNavigationBar: SnakeNavigationBar.color(
-          behaviour: snakeBarStyle,
-          snakeShape: snakeShape,
-          shape: bottomBarShape,
-          padding: padding,
-          selectedLabelStyle: TextStyle(color: Colors.white),
-          unselectedLabelStyle:
-              TextStyle(color: themeContent ? Colors.white : Colors.black),
-          snakeViewColor: selectedColor,
-          selectedItemColor:
-              snakeShape == SnakeShape.indicator ? selectedColor : null,
-          unselectedItemColor: themeContent ? Colors.white : Colors.black,
-          showUnselectedLabels: showUnselectedLabels,
-          showSelectedLabels: showSelectedLabels,
-          currentIndex: selectedPage,
-          onTap: (newindex) {
-            setState(() {
-              selectedPage = newindex;
-              _pageController.animateToPage(newindex,
-                  duration: Duration(milliseconds: 500), curve: Curves.ease);
-            });
-          },
-          items: [
-            BottomNavigationBarItem(
+        bottomNavigationBar: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          currentIndex: _selectedPage,
+          onTap: _onTabTapped,
+          selectedItemColor: Colors.red[800],
+          unselectedItemColor: Colors.black,
+          showSelectedLabels: true,
+          showUnselectedLabels: true,
+          items: <BottomNavigationBarItem>[
+            const BottomNavigationBarItem(
               icon: Icon(Icons.home_outlined),
               label: 'Home',
             ),
-            BottomNavigationBarItem(
+            const BottomNavigationBarItem(
               icon: Icon(Icons.trending_up),
               label: 'Trending',
             ),
@@ -93,7 +84,7 @@ class _MyAppState extends State<MyApp> {
               icon: Icon(MdiIcons.flaskOutline),
               label: 'Science',
             ),
-            BottomNavigationBarItem(
+            const BottomNavigationBarItem(
               icon: Icon(Icons.language),
               label: 'World',
             ),
@@ -101,17 +92,12 @@ class _MyAppState extends State<MyApp> {
         ),
         body: PageView(
           controller: _pageController,
-          onPageChanged: (index) {
+          onPageChanged: (int index) {
             setState(() {
-              selectedPage = index;
+              _selectedPage = index;
             });
           },
-          children: [
-            HomeScreen(),
-            TrendingScreen(),
-            ScienceScreen(),
-            WorldScreen(),
-          ],
+          children: _pages,
         ),
       ),
     );

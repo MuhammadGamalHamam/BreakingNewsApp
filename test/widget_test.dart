@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:BreakingNews/Screens/news_feed_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:BreakingNews/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+  testWidgets('feed shows an error state with Retry when it fails',
+      (WidgetTester tester) async {
+    // Unreachable local address: the request fails immediately
+    // (connection refused), so no real network is needed.
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: NewsFeedScreen(
+          title: 'Breaking',
+          feedUrl: 'http://127.0.0.1:1/feed.xml',
+        ),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Loading spinner first.
+    expect(find.byType(CircularProgressIndicator), findsWidgets);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Then the error state, never a spinner forever.
+    await tester.pumpAndSettle();
+    expect(find.text('Could not load the news.'), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Retry works: tapping it loads again and shows the error
+    // state again (the test HttpClient answers 400 immediately,
+    // so the spinner may already be gone after one pump).
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.text('Could not load the news.'), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
   });
 }
