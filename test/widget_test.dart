@@ -1,4 +1,4 @@
-import 'package:BreakingNews/Screens/news_feed_screen.dart';
+import 'package:breaking_news/Screens/news_feed_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
