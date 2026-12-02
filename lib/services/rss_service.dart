@@ -37,7 +37,7 @@ class RssService {
         Uri.parse(feedUrl),
         headers: <String, String>{
           'Accept': 'application/rss+xml, application/xml, text/xml',
-          'User-Agent': 'breaking_news/1.0 (Flutter RSS reader)',
+          'User-Agent': 'breaking_news_app/1.0 (Flutter RSS reader)',
         },
       ).timeout(timeout);
       if (response.statusCode != 200) {
