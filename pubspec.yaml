@@ -1,4 +1,4 @@
-name: breaking_news
+name: breaking_news_app
 description: A Flutter news app that reads the New York Times RSS feeds. No API key is needed.
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
