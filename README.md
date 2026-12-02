@@ -1,6 +1,6 @@
 # Breaking News App
 
-A Flutter news app with four tabs — Home, Trending, Science and World —
+A Flutter news app with four tabs - Home, Trending, Science and World -
 that reads the public **New York Times RSS feeds**. No API key, no
 account and no secret is needed.
 
