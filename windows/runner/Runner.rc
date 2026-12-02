@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.danny0007" "\0"
-            VALUE "FileDescription", "breaking_news" "\0"
+            VALUE "CompanyName", "com.muhammadgamal" "\0"
+            VALUE "FileDescription", "Breaking News App" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "breaking_news" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.danny0007. All rights reserved." "\0"
-            VALUE "OriginalFilename", "breaking_news.exe" "\0"
-            VALUE "ProductName", "breaking_news" "\0"
+            VALUE "InternalName", "breaking_news_app" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.muhammadgamal. All rights reserved." "\0"
+            VALUE "OriginalFilename", "breaking_news_app.exe" "\0"
+            VALUE "ProductName", "Breaking News App" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
