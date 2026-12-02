@@ -1,4 +1,4 @@
-import 'package:breaking_news/services/rss_service.dart';
+import 'package:breaking_news_app/services/rss_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
