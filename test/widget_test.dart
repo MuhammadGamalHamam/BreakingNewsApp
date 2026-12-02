@@ -1,5 +1,5 @@
 import 'package:breaking_news/Screens/news_feed_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -25,7 +25,7 @@ void main() {
     expect(find.text('Retry'), findsOneWidget);
 
     // Retry works: tapping it loads again and shows the error
-    // state again (the test HttpClient answers 400 immediately,
+    // state again (the connection is refused immediately,
     // so the spinner may already be gone after one pump).
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
